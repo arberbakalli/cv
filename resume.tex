@@ -1,0 +1,182 @@
+% Master CV — Arber Bakalli
+% Compatible with Overleaf (pdfLaTeX / XeLaTeX) AND local Tectonic + career-ops `latex-tex` mode
+% Family: resumeSubheading (\resumeSubheading + \resumeItem + \textbf{Category}{: ...})
+
+\documentclass[letterpaper,10.5pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Margins — crisp 1-2 page ATS-friendly single-column layout
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\evensidemargin}{-0.55in}
+\addtolength{\textwidth}{1.1in}
+\addtolength{\topmargin}{-0.6in}
+\addtolength{\textheight}{1.15in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-5pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Resume Macros (parsed by career-ops extract-latex-content.mjs & patch-latex-content.mjs)
+\newcommand{\resumeItem}[1]{
+  \item\small{#1 \vspace{-2pt}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.99\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \small #2 \\
+      \textit{\small #3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.16in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
+
+\begin{document}
+
+%----------HEADER----------
+\begin{center}
+  {\Huge \scshape Arb\"{e}r Bakalli} \\ \vspace{2pt}
+  \small \textbf{Senior QA Automation \& AI Quality Engineer} \\ \vspace{3pt}
+  \small Netherlands (Hybrid / Remote) \ $|$ \ (+31) 6 1860 2779 \ $|$ \
+  \href{mailto:arberbakalli@gmail.com}{arberbakalli@gmail.com} \ $|$ \
+  \href{https://linkedin.com/in/arberbakalli}{linkedin.com/in/arberbakalli} \ $|$ \
+  \href{https://github.com/arberbakalli}{github.com/arberbakalli} \\ \vspace{2pt}
+  \footnotesize \textbf{Work Authorization:} Dutch Highly Skilled Migrant (Kennismigrant) --- IND-recognised sponsor transfer or EU Blue Card eligible
+\end{center}
+
+%----------SUMMARY----------
+\section{Profile}
+\small
+Senior QA Automation Engineer with 10+ years of experience across test architecture, API/UI automation, performance engineering, and full-stack development in fintech, enterprise SaaS, e-commerce, and cybersecurity. Specialized in compressing CI/CD feedback loops, unblocking complex multi-system releases, and building high-signal quality gates across distributed engineering teams.
+% Variant B (Lead Quality Engineer / Test Architect) & Variant C (Senior SDET) framing swaps live in arber/modes/_profile.md.
+
+%----------TECHNICAL SKILLS----------
+\section{Core Technical Capabilities}
+\begin{itemize}[leftmargin=0.0in, label={}]
+  \small{\item{
+    \textbf{Automation \& API}{: Playwright, Cypress, Pytest, Rest Assured, Karate Framework, Selenium, TestNG, JUnit, Cucumber (BDD), Applitools, JMeter, Postman} \\ \vspace{2pt}
+    \textbf{Languages \& Platform}{: Python, Java, TypeScript, JavaScript, SQL (PostgreSQL, MySQL), C\#, Kotlin, GitHub Actions, Jenkins, Docker, Git, AWS, Azure, Linux, REST APIs} \\ \vspace{2pt}
+    \textbf{AI Quality \& Validation}{: ML Search Validation, AI-Assisted Test Workflows} \\ \vspace{2pt}
+    \textbf{Spoken Languages}{: English (Fluent/Native), Albanian (Native), Dutch (A1, preparing for A2 Inburgering)}
+  }}
+\end{itemize}
+
+%----------EXPERIENCE----------
+\section{Experience}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {Bloxs Software B.V.}{Oct 2025 -- Present}
+    {Senior QA Engineer}{Utrecht, Netherlands}
+    \resumeItemListStart
+      \resumeItem{Spearheaded shift-left quality engineering across product squads, introducing 3 Amigos alignment sessions, peer-to-peer testing, and chapter testing to catch specification and edge-case defects prior to merge.}
+      \resumeItem{Owned API backend verification and integration edge-case testing across core financial and property-management modules, including Exact Online, Peppol, Movable Walls, and Scoring Points \& Rent Capping.}
+      \resumeItem{Audited unit test coverage and code-review quality gates with backend engineers, and authored the test strategy for a third-party Kotlin inspection app integration.}
+      % TODO (Arber): Add confirmed 2026/27 Bloxs tech stack / AI QA tooling bullet via Overleaf or CLI once finalized.
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {LeasePlan Digital (acquired by Ayvens) {\normalfont\small (via Darwin Recruitment)}}{Jun 2023 -- Aug 2025}
+    {Senior QA Consultant --- Master Data Management \& Billing}{Amsterdam, Netherlands}
+    \resumeItemListStart
+      \resumeItem{Architected and standardized QA workflows across Salesforce, Master Data Management (EBX), Billing, and Procurement (NGI-Tibco), unblocking the organization's first successful production deployment in three years.}
+      \resumeItem{Built automated UI and REST API regression suites integrated into GitHub Actions and Jenkins, cutting defect leakage by 30\% and removing pre-release test bottlenecks.}
+      \resumeItem{Aligned release readiness criteria and defect triage across Salesforce, procurement, and internal engineering teams, reducing cross-team delivery delays by 20\%.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Bloomreach --- Content \& Discovery}{Jun 2022 -- May 2023}
+    {Senior QA Engineer}{Amsterdam, Netherlands}
+    \resumeItemListStart
+      \resumeItem{Partnered with backend and search engineers to validate machine-learning search ranking integrations within Content \& Discovery, supporting a 20\% improvement in search accuracy while guarding against relevance regressions.}
+      \resumeItem{Built and maintained end-to-end UI and API automation suites across SaaS and PaaS CMS environments, sustaining 99\% automated test coverage across critical workflows.}
+      \resumeItem{Automated integration testing for third-party e-commerce plugins (Shopify, WooCommerce, Bynder), cutting manual regression effort by 40\% across distributed PAC, CET, and IST teams.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Adidas Digital (CONFIRMED App)}{Jun 2021 -- May 2022}
+    {Lead QA Engineer}{Amsterdam, Netherlands}
+    \resumeItemListStart
+      \resumeItem{Directed quality strategy, release readiness, and sprint priorities across 3 mobile and e-commerce QA squads during a European product engineering agile transformation.}
+      \resumeItem{Introduced automated visual regression testing with Applitools in mobile CI pipelines, cutting mobile UI validation time by 50\% during high-traffic release windows.}
+      \resumeItem{Standardized technical hiring rubrics and onboarding playbooks, recruiting and mentoring 5 QA engineers and reducing ramp-up time by 30\%.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Zivver}{Nov 2020 -- Mar 2021}
+    {Senior QA Engineer}{Amsterdam, Netherlands}
+    \resumeItemListStart
+      \resumeItem{Designed and built a greenfield Java REST API regression suite for secure communications workflows, cutting regression execution time by 40\% across multiple product squads.}
+      \resumeItem{Introduced BDD specification practices (Cucumber) between QA and development teams to formalize acceptance criteria ahead of planned releases.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Bottomline Technology}{Aug 2018 -- Feb 2020}
+    {QA Automation Engineer}{Prishtina, Kosovo}
+    \resumeItemListStart
+      \resumeItem{Re-architected and parallelized API and performance test execution across 13,000 automated checks, slashing pre-deployment feedback time from 10 hours to 22 minutes at 98.2\% feature coverage.}
+      \resumeItem{Isolated backend performance bottlenecks via JMeter profiling and introduced visual regression checks, cutting GUI test authoring time by 50\%.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {DynamicSphere}{Jul 2016 -- Aug 2018}
+    {Full-Stack Developer}{Prishtina, Kosovo}
+    \resumeItemListStart
+      \resumeItem{Built front-end (JavaScript, AngularJS) and back-end (Java Spring, Node.js) features; led migration from LAMP to MEAN stack, reducing latency by 40\%.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Nebula}{Jan 2013 -- Jul 2016}
+    {Android Developer}{Prishtina, Kosovo}
+    \resumeItemListStart
+      \resumeItem{Developed an e-commerce Android application using Kotlin, RxJava, MVP architecture, SQLite, and JUnit.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%----------PROJECTS (UNCOMMENT ONCE BUILT & PUBLISHED ON GITHUB)----------
+% \section{AI Quality \& Automation Projects}
+% \resumeSubHeadingListStart
+%   \resumeSubheading{Playwright MCP \& Agentic Test Governance Pipeline}{2026}{Open Source --- github.com/arberbakalli}{Playwright, TypeScript, GitHub Actions}
+%   \resumeItemListStart
+%     \resumeItem{Add verified description + repo link once published.}
+%   \resumeItemListEnd
+% \resumeSubHeadingListEnd
+
+%----------EDUCATION----------
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {University for Business and Technology (UBT)}{2018}
+    {B.Sc. in Computer Science and Engineering}{Prishtina, Kosovo}
+\resumeSubHeadingListEnd
+
+\end{document}
